@@ -30,4 +30,5 @@ Thumbs.db
 docker-compose.override.yml
 
 # Nonfree test samples (real game data, not distributable)
+/nonfree/
 src/toto/tests/**/nonfree/
