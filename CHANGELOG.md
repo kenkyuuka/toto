@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0] — 2026-12-05
+
+### Added
+
+- **Seraph**: New `seraph` handler for Seraph engine `.scn` scripts (Assemblage and its labels; tested with Carmine's LUSTS), as unpacked from `ScnPac.Dat` by tamago 1.10 or later. Extracts dialogue and narration, one string per page, and menu options. Speaker names are images in this engine, so they are not extracted. The engine can't draw half-width characters, so Latin text is written as full-width letters in half-width cells, which gives 40 columns per line; `"` and `'` become `”` and `’`. Lines are joined on extract (`--no-unwrap` keeps them apart) and translations are wrapped on insert (default width 40, full-width characters count as two), with a warning for messages that need more than the window's 5 lines. Translations can be any length: changed text is added at the end of the script, so offsets in this and other scripts stay valid. Untranslated text is kept byte for byte, and the archive's data tables are passed through so that the output can be repacked.
+
 ## [1.4.0] — 2026-11-25
 
 ### Added
