@@ -16,6 +16,7 @@ A visual novel script localization tool. toto extracts translatable text from va
 | AI6WIN (elf, Silky's) | `ai6win` | `.mes` (unpacked from `mes.arc` with tamago ≥ 1.7) |
 | Silky Engine (Silky's Sakura) | `silky` | `.mes` (unpacked from `Script.arc`) |
 | Artemis (KAG-style text scripts) | `artemis` | scenario `.txt` (unpacked from `.pfs` with tamago) |
+| Seraph (Assemblage, Carmine) | `seraph` | `.scn` (unpacked from `ScnPac.Dat` with tamago ≥ 1.10) |
 
 ## Installation
 
@@ -46,7 +47,7 @@ Options:
 - `--workpath` — where to store intermediate files (default: `./working/`)
 - `--codec` — force a specific text encoding
 - `--ignore-line-regex` — regex pattern to skip matching lines (repeatable)
-- `--unwrap` — remove inline line breaks from extracted text for re-wrapping on insertion (supported formats: `agsd`, `ai6win`, `artemis`, `blackrainbow`, `dxlib`; on by default for `ai6win`, `artemis`, `blackrainbow` and `dxlib`)
+- `--unwrap` — remove inline line breaks from extracted text for re-wrapping on insertion (supported formats: `agsd`, `ai6win`, `artemis`, `blackrainbow`, `dxlib`, `seraph`; on by default for all of these but `agsd`)
 - `--group-start` — prefix of a text line that starts a message spanning several lines, which is extracted as one string (repeatable; `kirikiri` only; default `「` and full-width space). The message runs until a line-end macro other than `[r]`, or a blank, command or tag-only line
 - `--group-all-lines` — let every text line start such a message, for games that split narration over several lines without `[r]` and end it with a macro on its own line, such as `[tp]` (`kirikiri` only)
 - `--line-end-macros` — regex for the tags that end a line of text (`kirikiri` only; default `(?:\[[^\]]+\])+\\?`). `[r]` continues a message, any other match ends it; an empty value turns off macro handling and grouping
@@ -74,7 +75,7 @@ Options:
 - `--filetype` (required) — engine format
 - `--outpath` — where to write patched scripts (default: `./patch/`)
 - `--workpath` — intermediate file directory (default: `./working/`)
-- `--width` — line width for text wrapping (default: the handler's own, usually 60; supported formats: `agsd`, `ai6win`, `artemis`, `blackrainbow`, `dxlib`, `kirikiri`)
+- `--width` — line width for text wrapping (default: the handler's own, usually 60; supported formats: `agsd`, `ai6win`, `artemis`, `blackrainbow`, `dxlib`, `kirikiri`, `seraph`)
 - `--wrap` — wrapping mode (supported formats: `agsd`, `kirikiri`)
 - `--codec` — force output encoding
 - `--skip-identical` — skip files where all translations match the original
